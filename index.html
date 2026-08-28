@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Math Foundations Quest</title>
+<title>Giuliana's Volleyball Math Quest</title>
 <style>
   :root{
     --ink:#172033; --muted:#5d6780; --card:#ffffff; --bg:#f4f7fb; --line:#dbe2ef;
@@ -19,6 +19,10 @@
   .heroCard,.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
   .heroCard{padding:28px;position:relative;overflow:hidden}
   .heroCard:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-80px;top:-70px;background:linear-gradient(135deg,#a38fff,#5d46d8);opacity:.16}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:linear-gradient(90deg,transparent 49%,#7457e8 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#1ea7a1 50%,transparent 51%);background-size:110px 110px}
+  .heroCard:first-child{background:linear-gradient(135deg,#fff 0%,#faf7ff 62%,#eefcfb 100%)}
+  .volleyBanner{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#eeeaff,#e8fbf8);font-weight:900}
+  .volleyBall{font-size:34px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.12))}
   h1{font-size:clamp(30px,5vw,54px);line-height:.98;margin:0 0 12px}
   h2{margin:0 0 8px;font-size:24px}
   h3{margin:0 0 8px}
@@ -71,6 +75,14 @@
   .pill{font-size:12px;background:#edf1f8;border-radius:999px;padding:5px 9px}
   .meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.meter i{height:8px;border-radius:99px;background:#e5e9f0}.meter i.on{background:var(--teal)}
   .exploreStep{border-left:5px solid #8b74ef;padding:12px 14px;background:#f8f6ff;border-radius:0 14px 14px 0;margin:12px 0}
+  .skillVisual{background:linear-gradient(180deg,#fbfcff,#f4f7fd);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+  .visualTitle{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#6a748d;margin-bottom:10px}
+  .dotArray{display:grid;gap:5px;justify-content:center;margin:8px auto}.dotArray i{width:18px;height:18px;border-radius:50%;background:#8f7aeb;display:block}
+  .numberLine{position:relative;height:54px;margin:14px 18px 4px;border-top:4px solid #52617a}.numberLine .tick{position:absolute;top:-9px;width:2px;height:16px;background:#52617a}.numberLine .tick span{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;color:#5d6780}.numberLine .mark{position:absolute;top:-15px;width:16px;height:16px;border-radius:50%;background:#1ea7a1;transform:translateX(-50%)}
+  .factorTree{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900}.factorTree .branch{display:flex;gap:52px;position:relative}.factorTree .branch:before{content:'';position:absolute;left:22px;right:22px;top:-6px;border-top:2px solid #aeb8cb}.factorTree span{background:white;border:2px solid #b8c2d5;border-radius:10px;padding:6px 10px}
+  .opSteps{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.opSteps span{padding:8px 10px;border-radius:10px;background:white;border:1px solid var(--line);font-weight:800}.opSteps span strong{display:block;color:#7457e8;font-size:11px}
+  .hundredGrid{display:grid;grid-template-columns:repeat(10,12px);gap:2px;justify-content:center}.hundredGrid i{width:12px;height:12px;background:#fff;border:1px solid #cbd4e3}.hundredGrid i.on{background:#8f7aeb}
+  .measureBar{display:flex;height:34px;border:2px solid #52617a;border-radius:8px;overflow:hidden}.measureBar span{flex:1;border-right:1px solid #9ba7bb;background:#e8f4ff}.measureBar span:nth-child(2n){background:#f7fbff}.measureLabels{display:flex;justify-content:space-between;font-size:11px;color:#5d6780;margin-top:4px}
   @media(max-width:850px){.hero{grid-template-columns:1fr}.map,.side{grid-column:span 12}.skillGrid{grid-template-columns:1fr}.heroStats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -78,41 +90,42 @@
 <div class="wrap">
   <div class="hero">
     <section class="heroCard">
-      <div class="tag">🎮 Math Foundations Quest</div>
-      <h1>Restore the<br>Numberverse</h1>
-      <p>Complete review battles, prove what you still know, and unlock exploration labs for brand-new skills.</p>
+      <div class="tag">🏐 Giuliana's Volleyball Math Quest</div>
+      <h1>Serve. Solve.<br>Score!</h1>
+      <p>Giuliana, every math skill is a volleyball set! Build rallies, earn match points, and unlock new training drills as you master each skill.</p>
       <div class="heroStats">
-        <div class="stat"><span>⭐ Quest Points</span><b id="pointsTop">0</b></div>
-        <div class="stat"><span>🔥 Best Streak</span><b id="streakTop">0</b></div>
-        <div class="stat"><span>🧭 Missions Cleared</span><b id="missionsTop">0</b></div>
+        <div class="stat"><span>🏐 Match Points</span><b id="pointsTop">0</b></div>
+        <div class="stat"><span>🔥 Best Rally</span><b id="streakTop">0</b></div>
+        <div class="stat"><span>🏆 Sets Won</span><b id="missionsTop">0</b></div>
         <div class="stat"><span>📈 Current Accuracy</span><b id="accuracyTop">—</b></div>
       </div>
       <div class="controls"><button class="btn" onclick="showPanel('quest')">Start / Continue Quest</button><button class="btn secondary" onclick="showPanel('report')">Teacher Report</button></div>
     </section>
     <section class="heroCard missionBox">
-      <div>Current mission</div>
-      <div class="big">🧩</div>
-      <h2 id="currentMissionTitle">Skill Checkpoint</h2>
-      <p id="currentMissionText">Review covered skills first. New-skill labs unlock as you progress.</p>
+      <div>Current set</div>
+      <div class="big">🏐</div>
+      <h2 id="currentMissionTitle">Warm-Up Set</h2>
+      <p id="currentMissionText">Start with review sets, then unlock new volleyball training drills.</p>
       <div class="progress"><div class="bar" id="overallBar"></div></div>
-      <div class="mini" style="color:#d6ddf2"><span id="overallCount">0</span> of <span id="overallTotal">0</span> skill missions cleared</div>
+      <div class="mini" style="color:#d6ddf2"><span id="overallCount">0</span> of <span id="overallTotal">0</span> sets won</div>
     </section>
   </div>
 
   <div id="home" class="panel active">
     <div class="grid">
       <section class="card map">
-        <h2>🗺️ Quest Map</h2>
-        <p class="mini">Review missions check retention. Exploration labs teach and then assess not-yet-covered skills.</p>
+        <h2>🏐 Giuliana's Match Map</h2>
+        <p class="mini">Review sets check what Giuliana remembers. Training drills teach new skills with visuals before the independent check.</p>
         <div id="questMap"></div>
       </section>
       <aside class="card side">
-        <h2>Mastery Snapshot</h2>
+        <h2>Giuliana's Player Card</h2>
         <div id="snapshot"></div>
+        <div class="volleyBanner" style="margin-top:16px"><span class="volleyBall">💜</span><span>Coach Beck says: Focus on one rally at a time. You've got this, Giuliana!</span></div>
         <div class="legend"><span class="pill">🔴 Beginning</span><span class="pill">🟡 Developing</span><span class="pill">🟢 Proficient</span><span class="pill">🔵 Mastered in game</span></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-        <h3>Game rules</h3>
-        <p class="mini">Earn 10 points for a correct first try, 6 on a second try, and 3 after a hint. Three correct in a row earns a 5-point streak bonus. Review missions use mixed questions so success depends on understanding—not memorizing one problem.</p>
+        <h3>How to score</h3>
+        <p class="mini">Earn 10 match points for a correct first try, 6 on a second try, and 3 after a hint. Three correct in a row makes a rally and earns a 5-point bonus. Mixed questions make every set about real understanding—not memorizing one play.</p>
       </aside>
     </div>
   </div>
@@ -120,8 +133,8 @@
   <div id="quest" class="panel">
     <section class="card">
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-        <div><div class="tag" id="modeTag">Review Mission</div><h2 id="skillTitle">Choose a mission</h2><p class="mini" id="skillSubtitle"></p></div>
-        <button class="btn secondary" onclick="showPanel('home')">← Quest Map</button>
+        <div><div class="tag" id="modeTag">🏐 Review Set</div><h2 id="skillTitle">Choose a mission</h2><p class="mini" id="skillSubtitle"></p></div>
+        <button class="btn secondary" onclick="showPanel('home')">← Match Map</button>
       </div>
       <div id="exploration"></div>
       <div id="questionBox" style="display:none">
@@ -134,7 +147,7 @@
 
   <div id="report" class="panel">
     <section class="card">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><div class="tag">📊 Teacher View</div><h2>Mastery & Evaluation Report</h2><p class="mini">Game results are stored on this device using localStorage.</p></div><div class="controls"><button class="btn secondary" onclick="copyReport()">Copy Summary</button><button class="btn red" onclick="resetGame()">Reset Game Data</button><button class="btn secondary" onclick="showPanel('home')">← Back</button></div></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><div class="tag">📋 Coach Beck View</div><h2>Giuliana's Skill & Match Report</h2><p class="mini">Giuliana's game results are stored on this device using localStorage.</p></div><div class="controls"><button class="btn secondary" onclick="copyReport()">Copy Player Summary</button><button class="btn red" onclick="resetGame()">Reset Match Data</button><button class="btn secondary" onclick="showPanel('home')">← Back</button></div></div>
       <div id="reportSummary" class="heroStats" style="margin:18px 0"></div>
       <div style="overflow-x:auto"><table class="reportTable"><thead><tr><th>Skill</th><th>Prior Status</th><th>Game Accuracy</th><th>Questions</th><th>Game Status</th><th>Recommendation</th></tr></thead><tbody id="reportBody"></tbody></table></div>
     </section>
@@ -172,19 +185,19 @@ function renderAll(){
 }
 function renderSnapshot(){document.getElementById('snapshot').innerHTML=skills.map(s=>{let status=state.cleared[s.id]?'Mastered':s.prior;let cls=status==='Mastered'?'Proficient':className(status);let dot=status==='Mastered'?'m3':status==='Proficient'?'m2':status==='Developing'?'m1':status==='Beginning'?'m0':'';return `<div style="padding:8px 0;border-bottom:1px solid #eef1f6"><span class="masteryDot ${dot}"></span><b>${s.cat}</b><div class="mini">${short(s.name,52)} · ${status}</div></div>`}).join('')}
 function renderMap(){let reviews=skills.filter(s=>s.kind==='review'), explores=skills.filter(s=>s.kind==='explore');let reviewCleared=reviews.filter(s=>state.cleared[s.id]).length;let exploreUnlocked=reviewCleared>=3;
- let html=`<h3>Zone 1 — Mastery Checkpoints</h3><p class="mini">Complete any 3 review missions to unlock the Exploration Labs.</p>`+reviews.map(s=>nodeHTML(s,true)).join('')+`<h3 style="margin-top:22px">Zone 2 — Discovery Labs ${exploreUnlocked?'🔓':'🔒'}</h3><p class="mini">Learn the idea with manipulatives and examples, then complete a short independent check.</p>`+explores.map(s=>nodeHTML(s,exploreUnlocked)).join('');document.getElementById('questMap').innerHTML=html}
-function nodeHTML(s,unlocked){let r=state.results[s.id]||{correct:0,total:0};let pct=r.total?Math.round(r.correct/r.total*100):0;return `<div class="node ${unlocked?'':'locked'}"><div class="nodeTop"><div><b>${s.weak?'🎯 ':''}${s.cat}: ${short(s.name,70)}</b><div class="mini">${s.kind==='review'?'Review & evaluate':'Explore, learn & evaluate'} · Prior: ${s.prior}</div></div><div class="icon">${state.cleared[s.id]?'✅':s.kind==='review'?'⚔️':'🔬'}</div></div><div class="meter">${[1,2,3,4].map((_,i)=>`<i class="${pct>=([25,50,75,90][i])?'on':''}"></i>`).join('')}</div><div class="mini" style="margin-top:7px">${r.total?`${r.correct}/${r.total} correct (${pct}%)`:'Not attempted yet'}</div><div class="controls"><button class="btn ${s.kind==='explore'?'teal':''}" ${!unlocked?'disabled':''} onclick="startSkill('${s.id}')">${state.cleared[s.id]?'Replay':'Enter Mission'}</button></div></div>`}
+ let html=`<h3>Set 1 — Review & Rally</h3><p class="mini">Win any 3 review sets to unlock Volleyball Training Camp.</p>`+reviews.map(s=>nodeHTML(s,true)).join('')+`<h3 style="margin-top:22px">Set 2 — Volleyball Training Camp ${exploreUnlocked?'🔓':'🔒'}</h3><p class="mini">Explore each new skill with a visual training drill, then complete a short independent check.</p>`+explores.map(s=>nodeHTML(s,exploreUnlocked)).join('');document.getElementById('questMap').innerHTML=html}
+function nodeHTML(s,unlocked){let r=state.results[s.id]||{correct:0,total:0};let pct=r.total?Math.round(r.correct/r.total*100):0;return `<div class="node ${unlocked?'':'locked'}"><div class="nodeTop"><div><b>${s.weak?'🎯 ':''}${s.cat}: ${short(s.name,70)}</b><div class="mini">${s.kind==='review'?'Review set':'Training drill'} · Prior: ${s.prior}</div></div><div class="icon">${state.cleared[s.id]?'✅':s.kind==='review'?'🏐':'🎯'}</div></div><div class="meter">${[1,2,3,4].map((_,i)=>`<i class="${pct>=([25,50,75,90][i])?'on':''}"></i>`).join('')}</div><div class="mini" style="margin-top:7px">${r.total?`${r.correct}/${r.total} correct (${pct}%)`:'Not attempted yet'}</div><div class="controls"><button class="btn ${s.kind==='explore'?'teal':''}" ${!unlocked?'disabled':''} onclick="startSkill('${s.id}')">${state.cleared[s.id]?'Replay Set':'Play Set'}</button></div></div>`}
 function short(t,n){return t.length>n?t.slice(0,n-1)+'…':t}
-function startSkill(id){current=skills.find(s=>s.id===id);qIndex=0;attempts=0;hintUsed=false;answered=false;questions=makeQuestions(current);showPanel('quest');document.getElementById('skillTitle').textContent=current.name;document.getElementById('skillSubtitle').textContent=`${current.cat} · Prior status: ${current.prior} · ${current.goal} challenge questions`;document.getElementById('modeTag').textContent=current.kind==='review'?'⚔️ Review Mission':'🔬 Exploration Lab';document.getElementById('currentMissionTitle').textContent=current.cat;document.getElementById('currentMissionText').textContent=current.name;if(current.kind==='explore')renderExploration();else{document.getElementById('exploration').innerHTML='';beginQuestions()}}
-function renderExploration(){let d=exploreContent[current.id];document.getElementById('questionBox').style.display='none';document.getElementById('exploration').innerHTML=`<div class="visual"><h3>${d.title}</h3>${d.visual}<div class="exploreStep"><b>Notice:</b> ${d.notice}</div><div class="exploreStep"><b>Try this mentally:</b> ${d.tryit}</div><div class="exploreStep"><b>Rule you can use:</b> ${d.rule}</div></div><button class="btn teal" onclick="beginQuestions()">I explored it — start my independent check →</button>`}
+function startSkill(id){current=skills.find(s=>s.id===id);qIndex=0;attempts=0;hintUsed=false;answered=false;questions=makeQuestions(current);showPanel('quest');document.getElementById('skillTitle').textContent=current.name;document.getElementById('skillSubtitle').textContent=`${current.cat} · Prior status: ${current.prior} · ${current.goal} challenge questions`;document.getElementById('modeTag').textContent=current.kind==='review'?'🏐 Review Set':'🎯 Training Drill';document.getElementById('currentMissionTitle').textContent=current.cat;document.getElementById('currentMissionText').textContent=current.name;if(current.kind==='explore')renderExploration();else{document.getElementById('exploration').innerHTML='';beginQuestions()}}
+function renderExploration(){let d=exploreContent[current.id];document.getElementById('questionBox').style.display='none';document.getElementById('exploration').innerHTML=`<div class="visual"><h3>${d.title}</h3>${d.visual}<div class="exploreStep"><b>Notice:</b> ${d.notice}</div><div class="exploreStep"><b>Try this mentally:</b> ${d.tryit}</div><div class="exploreStep"><b>Rule you can use:</b> ${d.rule}</div></div><button class="btn teal" onclick="beginQuestions()">Training complete — start my independent check →</button>`}
 function beginQuestions(){document.getElementById('exploration').innerHTML='';document.getElementById('questionBox').style.display='block';renderQuestion()}
-function renderQuestion(){if(qIndex>=questions.length){finishMission();return}let q=questions[qIndex];attempts=0;hintUsed=false;answered=false;document.getElementById('questionCounter').textContent=`Challenge ${qIndex+1} of ${questions.length}`;document.getElementById('questionText').innerHTML=q.text;document.getElementById('visualArea').innerHTML=q.visual||'';document.getElementById('feedback').innerHTML='';document.getElementById('nextBtn').style.display='none';document.getElementById('hintBtn').style.display='inline-block';let ca=document.getElementById('choicesArea'),ia=document.getElementById('inputArea');ca.innerHTML='';ia.innerHTML='';if(q.choices){ca.innerHTML=q.choices.map(c=>`<button class="choice" onclick='submitAnswer(${JSON.stringify(String(c))})'>${c}</button>`).join('')}else{ia.innerHTML=`<input id="answerInput" type="text" placeholder="Type your answer" onkeydown="if(event.key==='Enter')submitAnswer(this.value)"><button class="btn" onclick="submitAnswer(document.getElementById('answerInput').value)">Check</button>`;setTimeout(()=>document.getElementById('answerInput')?.focus(),60)}}
+function renderQuestion(){if(qIndex>=questions.length){finishMission();return}let q=questions[qIndex];attempts=0;hintUsed=false;answered=false;document.getElementById('questionCounter').textContent=`Rally ${qIndex+1} of ${questions.length}`;document.getElementById('questionText').innerHTML=q.text;document.getElementById('visualArea').innerHTML=q.visual||skillVisual(current.id,q);document.getElementById('feedback').innerHTML='';document.getElementById('nextBtn').style.display='none';document.getElementById('hintBtn').style.display='inline-block';let ca=document.getElementById('choicesArea'),ia=document.getElementById('inputArea');ca.innerHTML='';ia.innerHTML='';if(q.choices){ca.innerHTML=q.choices.map(c=>`<button class="choice" onclick='submitAnswer(${JSON.stringify(String(c))})'>${c}</button>`).join('')}else{ia.innerHTML=`<input id="answerInput" type="text" placeholder="Type your answer" onkeydown="if(event.key==='Enter')submitAnswer(this.value)"><button class="btn" onclick="submitAnswer(document.getElementById('answerInput').value)">Check</button>`;setTimeout(()=>document.getElementById('answerInput')?.focus(),60)}}
 function normalize(v){return String(v).trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ')}
 function submitAnswer(v){if(answered)return;let q=questions[qIndex];attempts++;let ok=q.check?q.check(v):normalize(v)===normalize(q.answer);if(ok){answered=true;state.correct++;state.total++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);let pts=hintUsed?3:attempts===1?10:6;if(state.streak%3===0)pts+=5;state.points+=pts;record(current.id,true);document.getElementById('feedback').innerHTML=`<div class="feedback good">✅ Correct! +${pts} points. ${q.explain||''}</div>`;document.getElementById('nextBtn').style.display='inline-block';document.getElementById('hintBtn').style.display='none';save()}else{state.total++;state.streak=0;record(current.id,false);document.getElementById('feedback').innerHTML=`<div class="feedback bad">Not quite yet. ${attempts===1?'Try one more time or use a hint.':`Correct answer: <b>${q.answer}</b>. ${q.explain||''}`}</div>`;if(attempts>=2){answered=true;document.getElementById('nextBtn').style.display='inline-block';document.getElementById('hintBtn').style.display='none'}save()}}
 function record(id,ok){state.results[id]=state.results[id]||{correct:0,total:0};state.results[id].total++;if(ok)state.results[id].correct++}
 function showHint(){let q=questions[qIndex];hintUsed=true;document.getElementById('feedback').innerHTML=`<div class="feedback hint">💡 ${q.hint}</div>`}
 function nextQuestion(){qIndex++;renderQuestion()}
-function finishMission(){let r=state.results[current.id]||{correct:0,total:0};let recent=questions.length;let pct=r.total?Math.round(r.correct/r.total*100):0;let pass=pct>=75;if(pass)state.cleared[current.id]=true;save();document.getElementById('questionBox').style.display='none';document.getElementById('exploration').innerHTML=`<div class="visual" style="text-align:center"><div style="font-size:68px">${pass?'🏆':'🛠️'}</div><h2>${pass?'Mission cleared!':'Practice recommended'}</h2><p>${pass?'You showed strong evidence of current mastery.':'You completed the check, but this skill still needs another round before it is marked mastered.'}</p><p><b>Running game accuracy for this skill:</b> ${pct}% (${r.correct}/${r.total})</p><div class="controls" style="justify-content:center"><button class="btn" onclick="startSkill('${current.id}')">Play Again</button><button class="btn secondary" onclick="showPanel('home')">Return to Map</button></div></div>`;if(pass)confettiBurst()}
+function finishMission(){let r=state.results[current.id]||{correct:0,total:0};let recent=questions.length;let pct=r.total?Math.round(r.correct/r.total*100):0;let pass=pct>=75;if(pass)state.cleared[current.id]=true;save();document.getElementById('questionBox').style.display='none';document.getElementById('exploration').innerHTML=`<div class="visual" style="text-align:center"><div style="font-size:68px">${pass?'🏆':'🛠️'}</div><h2>${pass?'Set won!':'More practice before match point'}</h2><p>${pass?'Giuliana showed strong evidence of current mastery — ace!':'Giuliana finished the set, but this skill needs another practice round before it is marked mastered.'}</p><p><b>Current match accuracy for this skill:</b> ${pct}% (${r.correct}/${r.total})</p><div class="controls" style="justify-content:center"><button class="btn" onclick="startSkill('${current.id}')">Play Another Set</button><button class="btn secondary" onclick="showPanel('home')">Return to Match Map</button></div></div>`;if(pass)confettiBurst()}
 function confettiBurst(){let c=document.getElementById('confetti');c.innerHTML='';for(let i=0;i<45;i++){let x=document.createElement('i');x.style.left=Math.random()*100+'vw';x.style.animationDelay=Math.random()*.5+'s';x.style.transform=`rotate(${Math.random()*360}deg)`;c.appendChild(x)}setTimeout(()=>c.innerHTML='',2600)}
 function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}function gcd(a,b){while(b)[a,b]=[b,a%b];return a}function lcm(a,b){return a*b/gcd(a,b)}function frac(n,d){let g=gcd(Math.abs(n),Math.abs(d));return `${n/g}/${d/g}`}function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function makeQuestions(s){let arr=[];for(let i=0;i<s.goal;i++)arr.push(generators[s.id](i));return arr}
@@ -205,6 +218,29 @@ decimalDivide(i){let b=rand(2,9),q=(rand(12,99)/10).toFixed(1),a=(b*+q).toFixed(
 convertFDP(i){let options=[{f:'1/2',d:'0.5',p:'50%'},{f:'1/4',d:'0.25',p:'25%'},{f:'3/4',d:'0.75',p:'75%'},{f:'1/5',d:'0.2',p:'20%'},{f:'2/5',d:'0.4',p:'40%'},{f:'3/5',d:'0.6',p:'60%'},{f:'4/5',d:'0.8',p:'80%'}],x=options[rand(0,options.length-1)];let mode=i%3;if(mode===0)return{text:`Convert ${x.f} to a decimal.`,answer:x.d,hint:'Divide numerator by denominator.',explain:`${x.f} = ${x.d}.`};if(mode===1)return{text:`Convert ${x.d} to a percent.`,answer:x.p,hint:'Multiply the decimal by 100 and attach the percent sign.',explain:`${x.d} = ${x.p}.`};return{text:`Convert ${x.p} to a fraction in simplest form.`,answer:x.f,hint:'Write the percent over 100, then simplify.',explain:`${x.p} = ${x.f}.`}},
 measurement(i){let types=[['inches','feet',12],['feet','yards',3],['centimeters','meters',100],['millimeters','centimeters',10],['ounces','pounds',16]];let [small,big,k]=types[i%types.length],n=rand(2,9),val=n*k;return{text:`Convert ${val} ${small} to ${big}.`,answer:String(n),hint:`There are ${k} ${small} in 1 ${big}. Divide by ${k}.`,explain:`${val} ÷ ${k} = ${n} ${big}.`}}
 };
+
+function skillVisual(id,q){
+ const label=`<div class="visualTitle">Visual Model</div>`;
+ const visual={
+  wholeDivide:`${label}<div class="skillVisual"><div style="text-align:center;font-weight:900;margin-bottom:8px">Division as equal groups</div><div class="dotArray" style="grid-template-columns:repeat(6,18px)">${Array.from({length:24},()=>'<i></i>').join('')}</div><div class="mini" style="text-align:center">Picture a dividend split into equal groups. Any dots left over are the remainder.</div></div>`,
+  factors:`${label}<div class="skillVisual"><div class="factorTree"><span>24</span><div class="branch"><span>4</span><span>6</span></div><div class="branch"><span>2×2</span><span>2×3</span></div></div><div class="mini" style="text-align:center;margin-top:8px">Factor trees reveal prime factors; common branches help find GCF and LCM.</div></div>`,
+  orderOps:`${label}<div class="skillVisual"><div class="opSteps"><span><strong>1</strong>( ) Grouping</span><span><strong>2</strong>x² Exponents</span><span><strong>3</strong>× ÷</span><span><strong>4</strong>+ −</span></div><div class="mini" style="text-align:center;margin-top:9px">Move left to right within the same level.</div></div>`,
+  equivFrac:`${label}<div class="skillVisual"><div style="font-weight:900;text-align:center">Equivalent fractions shade the same amount</div>${fractionVisual(1,2)}${fractionVisual(2,4)}<div class="mini" style="text-align:center">1/2 and 2/4 cover the same length.</div></div>`,
+  compareFrac:`${label}<div class="skillVisual">${fractionVisual(3,4)}${fractionVisual(5,8)}<div class="mini" style="text-align:center">Compare shaded lengths using equal-size wholes.</div></div>`,
+  mixedConvert:`${label}<div class="skillVisual"><div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap"><div style="width:95px">${fractionVisual(4,4)}</div><div style="width:95px">${fractionVisual(3,4)}</div><b style="font-size:24px">= 1 3/4 = 7/4</b></div><div class="mini" style="text-align:center">Whole bars + part of another bar connect mixed and improper forms.</div></div>`,
+  fracAddSub:`${label}<div class="skillVisual"><div style="font-weight:900;text-align:center">Common-sized pieces can combine</div>${fractionVisual(2,6)}${fractionVisual(3,6)}<div class="mini" style="text-align:center">Match denominators so every piece has the same size before adding or subtracting.</div></div>`,
+  fracMultiply:`${label}<div class="skillVisual"><div style="display:grid;grid-template-columns:repeat(4,34px);gap:3px;justify-content:center">${Array.from({length:12},(_,i)=>`<span style="height:34px;border:1px solid #bfc9da;background:${i<6?'#dcd5ff':'#fff'}"></span>`).join('')}</div><div class="mini" style="text-align:center;margin-top:8px">Fraction multiplication can be pictured as taking a fraction of another amount.</div></div>`,
+  fracDivide:`${label}<div class="skillVisual">${fractionVisual(6,8)}<div style="display:flex;justify-content:center;gap:4px;margin-top:8px">${Array.from({length:6},()=>'<span style="padding:5px 8px;border-radius:8px;background:#e8f5f4;font-weight:900">1/8</span>').join('')}</div><div class="mini" style="text-align:center">Division asks: how many of these small fraction-sized groups fit?</div></div>`,
+  decimalPV:`${label}<div class="skillVisual">${placeVisual('4.372')}<div class="numberLine">${[0,25,50,75,100].map((x,i)=>`<i class="tick" style="left:${x}%"><span>${i}</span></i>`).join('')}<i class="mark" style="left:59%"></i></div><div class="mini" style="text-align:center">Place-value charts and number lines show decimal size.</div></div>`,
+  decimalAddSub:`${label}<div class="skillVisual"><div style="font-family:monospace;font-size:24px;text-align:center;line-height:1.25"><div>  4.27</div><div>+ 0.60</div><div>──────</div></div><div class="mini" style="text-align:center">Line up decimal points so ones, tenths, and hundredths stay in their columns.</div></div>`,
+  decimalMultiply:`${label}<div class="skillVisual"><div class="hundredGrid">${Array.from({length:100},(_,i)=>`<i class="${i<24?'on':''}"></i>`).join('')}</div><div class="mini" style="text-align:center;margin-top:8px">A 10×10 grid connects hundredths, decimals, and products smaller than a whole.</div></div>`,
+  decimalDivide:`${label}<div class="skillVisual"><div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:900"><span>7.2</span><span>÷ 6</span><span>↔</span><span>6 × ? = 7.2</span></div><div class="measureBar">${Array.from({length:6},()=>'<span></span>').join('')}</div><div class="mini" style="text-align:center;margin-top:7px">Think of the total split into equal sections, then use multiplication to check.</div></div>`,
+  convertFDP:`${label}<div class="skillVisual"><div style="display:flex;gap:12px;justify-content:center;align-items:center;font-size:22px;font-weight:900;flex-wrap:wrap"><span>1/2</span><span>↔</span><span>0.50</span><span>↔</span><span>50%</span></div>${fractionVisual(1,2)}<div class="mini" style="text-align:center">Fraction, decimal, and percent are three names for the same amount.</div></div>`,
+  measurement:`${label}<div class="skillVisual"><div class="measureBar">${Array.from({length:12},()=>'<span></span>').join('')}</div><div class="measureLabels"><span>0 in</span><span>12 in = 1 ft</span></div><div style="text-align:center;font-weight:900;margin-top:8px">Small units ⇄ Large units</div><div class="mini" style="text-align:center">Use unit-sized chunks to decide whether to multiply or divide.</div></div>`
+ };
+ return visual[id]||'';
+}
+
 function fractionVisual(n,d){return `<div class="fractionBar">${Array.from({length:d},(_,i)=>`<span class="${i<n?'on':''}"></span>`).join('')}</div>`}
 function placeVisual(num){let [w,dec]=num.split('.');let ds=(w+dec.padEnd(3,'0')).split('');return `<div class="placeTable"><div><b>Ones</b>${ds[0]||0}</div><div><b>.</b>.</div><div><b>Tenths</b>${ds[1]||0}</div><div><b>Hundredths</b>${ds[2]||0}</div><div><b>Thousandths</b>${ds[3]||0}</div><div><b>Number</b>${num}</div></div>`}
 const exploreContent={
@@ -216,7 +252,7 @@ const exploreContent={
  measurement:{title:'Conversion Machine',visual:`<div style="display:flex;gap:12px;align-items:center;justify-content:center;font-size:24px;font-weight:900"><span>36 inches</span><span>→ ÷ 12 →</span><span>3 feet</span></div>`,notice:'Converting to a larger unit makes the number smaller; converting to a smaller unit makes the number larger.',tryit:'Since 12 inches = 1 foot, how many feet are in 48 inches?',rule:'Use a known conversion factor. Divide when moving to a larger unit; multiply when moving to a smaller unit.'}
 };
 function renderReport(){let rows=skills.map(s=>{let r=state.results[s.id]||{correct:0,total:0},pct=r.total?Math.round(r.correct/r.total*100):null,status=state.cleared[s.id]?'Mastered':pct===null?'No game data':pct>=75?'Ready to verify':pct>=50?'Developing':'Needs support';let rec=pct===null?(s.kind==='explore'?'Complete exploration lab':'Complete review mission'):pct>=85?'Spiral occasionally':pct>=75?'Recheck with 1–2 independent items':pct>=50?'Targeted practice + recheck':'Reteach with models, then reassess';return `<tr><td><b>${s.cat}</b><div class="mini">${s.name}</div></td><td><span class="badge ${className(s.prior)}">${s.prior}</span></td><td>${pct===null?'—':pct+'%'}</td><td>${r.total}</td><td>${status}</td><td>${rec}</td></tr>`}).join('');document.getElementById('reportBody').innerHTML=rows;let attempted=skills.filter(s=>(state.results[s.id]||{}).total).length, mastered=Object.keys(state.cleared).length, weak=skills.filter(s=>{let r=state.results[s.id];return r&&r.total>=3&&r.correct/r.total<.6}).length;document.getElementById('reportSummary').innerHTML=`<div class="stat"><span>Skills Attempted</span><b>${attempted}/${skills.length}</b></div><div class="stat"><span>Game-Mastered</span><b>${mastered}</b></div><div class="stat"><span>Overall Accuracy</span><b>${state.total?Math.round(state.correct/state.total*100)+'%':'—'}</b></div><div class="stat"><span>Priority Skills</span><b>${weak}</b></div>`}
-function copyReport(){let lines=['Math Foundations Quest Summary',`Overall: ${state.correct}/${state.total} correct (${state.total?Math.round(state.correct/state.total*100):0}%)`,`Points: ${state.points}`,''];skills.forEach(s=>{let r=state.results[s.id]||{correct:0,total:0};lines.push(`${s.cat} — ${s.name}: ${r.total?Math.round(r.correct/r.total*100)+'%':'not attempted'} (${r.correct}/${r.total}); prior=${s.prior}${state.cleared[s.id]?'; game mastered':''}`)});navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Report copied to clipboard.'))}
+function copyReport(){let lines=['Giuliana Volleyball Math Quest Summary',`Overall: ${state.correct}/${state.total} correct (${state.total?Math.round(state.correct/state.total*100):0}%)`,`Points: ${state.points}`,''];skills.forEach(s=>{let r=state.results[s.id]||{correct:0,total:0};lines.push(`${s.cat} — ${s.name}: ${r.total?Math.round(r.correct/r.total*100)+'%':'not attempted'} (${r.correct}/${r.total}); prior=${s.prior}${state.cleared[s.id]?'; game mastered':''}`)});navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Report copied to clipboard.'))}
 function resetGame(){if(confirm('Reset all game progress and assessment data on this device?')){state=JSON.parse(JSON.stringify(defaultState));save();renderReport();toast('Game data reset.')}}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 renderAll();

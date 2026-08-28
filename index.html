@@ -55,6 +55,7 @@
   .btn.teal{background:var(--teal);box-shadow:0 5px 0 #117875}
   .btn.gold{background:var(--gold);box-shadow:0 5px 0 #a87813}
   .btn.red{background:var(--red);box-shadow:0 5px 0 #a73644}
+  .btn.save{background:#2b9a66;box-shadow:0 5px 0 #1d6f49}
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
   .card{padding:20px;grid-column:span 12}
   .map{grid-column:span 8}.side{grid-column:span 4}
@@ -117,7 +118,7 @@
         <div class="stat"><span>🏐 Match Wins</span><b id="missionsTop">0</b></div>
         <div class="stat"><span>📈 Current Accuracy</span><b id="accuracyTop">—</b></div>
       </div>
-      <div class="controls"><button class="btn" onclick="showPanel('quest')">Enter Tournament</button><button class="btn secondary" onclick="showPanel('report')">Coach Report</button></div>
+      <div class="controls"><button class="btn" onclick="showPanel('quest')">Enter Tournament</button><button class="btn secondary" onclick="showPanel('report')">Coach Report</button><button class="btn save" onclick="manualSave()">💾 Save Progress</button><button class="btn red" onclick="confirmReset()">↻ Reset Game</button></div>
     </section>
     <section class="heroCard missionBox">
       <div>Current set</div>
@@ -170,7 +171,7 @@
 
   <div id="report" class="panel">
     <section class="card">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><div class="tag">📋 Coach Beck View</div><h2>Giuliana's Skill & Match Report</h2><p class="mini">Giuliana's game results are stored on this device using localStorage.</p></div><div class="controls"><button class="btn secondary" onclick="copyReport()">Copy Player Summary</button><button class="btn red" onclick="resetGame()">Reset Match Data</button><button class="btn secondary" onclick="showPanel('home')">← Back</button></div></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><div class="tag">📋 Coach Beck View</div><h2>Giuliana's Skill & Match Report</h2><p class="mini">Giuliana's game results are stored on this device using localStorage.</p></div><div class="controls"><button class="btn secondary" onclick="copyReport()">Copy Player Summary</button><button class="btn red" onclick="confirmReset()">Reset Match Data</button><button class="btn secondary" onclick="showPanel('home')">← Back</button></div></div>
       <div id="reportSummary" class="heroStats" style="margin:18px 0"></div>
       <div style="overflow-x:auto"><table class="reportTable"><thead><tr><th>Skill</th><th>Prior Status</th><th>Game Accuracy</th><th>Questions</th><th>Game Status</th><th>Recommendation</th></tr></thead><tbody id="reportBody"></tbody></table></div>
     </section>
@@ -320,7 +321,9 @@ const exploreContent={
 };
 function renderReport(){let rows=skills.map(s=>{let r=state.results[s.id]||{correct:0,total:0},pct=r.total?Math.round(r.correct/r.total*100):null,status=state.cleared[s.id]?'Mastered':pct===null?'No game data':pct>=75?'Ready to verify':pct>=50?'Developing':'Needs support';let rec=pct===null?(s.kind==='explore'?'Complete exploration lab':'Complete review mission'):pct>=85?'Spiral occasionally':pct>=75?'Recheck with 1–2 independent items':pct>=50?'Targeted practice + recheck':'Reteach with models, then reassess';return `<tr><td><b>${s.cat}</b><div class="mini">${s.name}</div></td><td><span class="badge ${className(s.prior)}">${s.prior}</span></td><td>${pct===null?'—':pct+'%'}</td><td>${r.total}</td><td>${status}</td><td>${rec}</td></tr>`}).join('');document.getElementById('reportBody').innerHTML=rows;let attempted=skills.filter(s=>(state.results[s.id]||{}).total).length, mastered=Object.keys(state.cleared).length, weak=skills.filter(s=>{let r=state.results[s.id];return r&&r.total>=3&&r.correct/r.total<.6}).length;document.getElementById('reportSummary').innerHTML=`<div class="stat"><span>Skills Attempted</span><b>${attempted}/${skills.length}</b></div><div class="stat"><span>Game-Mastered</span><b>${mastered}</b></div><div class="stat"><span>Overall Accuracy</span><b>${state.total?Math.round(state.correct/state.total*100)+'%':'—'}</b></div><div class="stat"><span>Priority Skills</span><b>${weak}</b></div>`}
 function copyReport(){let lines=['Giuliana Volleyball Math Tournament Summary',`Overall: ${state.correct}/${state.total} correct (${state.total?Math.round(state.correct/state.total*100):0}%)`,`Points: ${state.points}`,''];skills.forEach(s=>{let r=state.results[s.id]||{correct:0,total:0};lines.push(`${s.cat} — ${s.name}: ${r.total?Math.round(r.correct/r.total*100)+'%':'not attempted'} (${r.correct}/${r.total}); prior=${s.prior}${state.cleared[s.id]?'; game mastered':''}`)});navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Report copied to clipboard.'))}
-function resetGame(){if(confirm('Reset all game progress and assessment data on this device?')){state=JSON.parse(JSON.stringify(defaultState));save();renderReport();toast('Game data reset.')}}
+function manualSave(){localStorage.setItem('mfq-state',JSON.stringify(state));toast('Progress saved! Giuliana can continue from this device later.')}
+function confirmReset(){if(confirm('Reset Giuliana\'s tournament progress? This will erase points, bracket progress, skill results, and saved mastery data on this device.')){state=JSON.parse(JSON.stringify(defaultState));localStorage.setItem('mfq-state',JSON.stringify(state));renderAll();if(document.getElementById('report').classList.contains('active'))renderReport();showPanel('home');toast('Tournament progress reset.')}}
+function resetGame(){confirmReset()}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 renderAll();
 </script>
